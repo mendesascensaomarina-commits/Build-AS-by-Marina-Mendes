@@ -5,10 +5,11 @@ on:
   push:
     paths:
       - 'Build_AS_Android_Projet.zip'
+      - '.github/workflows/android.yml'
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
@@ -20,8 +21,6 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-
-      - uses: android-actions/setup-android@v3
 
       - name: Prepare Android project
         run: unzip -o Build_AS_Android_Projet.zip
@@ -37,3 +36,4 @@ jobs:
         with:
           name: Build-AS-by-Marina-Mendes
           path: BuildAS_Android/app/build/outputs/apk/debug/*.apk
+
